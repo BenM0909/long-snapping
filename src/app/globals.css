@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0e0e0e;
+  --foreground: #ffffff;
+  --muted-foreground: #adaaaa;
+  --outline-variant: rgba(72, 72, 71, 0.28);
+  --surface-low: #131313;
+  --surface: #1a1a1a;
+  --surface-high: #20201f;
+  --surface-highest: #262626;
+  --primary: #85adff;
+  --primary-dim: #0070eb;
+  --primary-container: #6c9fff;
+  --secondary: #ff7439;
+  --success: #78d8b0;
+  --danger: #ff7439;
+  --font-display: var(--font-space-grotesk);
+  --font-body: var(--font-inter);
+  --ease-instrument: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-outline-variant: var(--outline-variant);
+  --color-surface-low: var(--surface-low);
+  --color-surface: var(--surface);
+  --color-surface-high: var(--surface-high);
+  --color-surface-highest: var(--surface-highest);
+  --color-primary: var(--primary);
+  --color-primary-dim: var(--primary-dim);
+  --color-primary-container: var(--primary-container);
+  --color-secondary: var(--secondary);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(133, 173, 255, 0.12), transparent 30%),
+    linear-gradient(180deg, #0d0d0d 0%, #0e0e0e 100%);
+  color: rgba(255, 255, 255, 0.94);
+  font-family: var(--font-body), sans-serif;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  transition:
+    color 240ms var(--ease-instrument),
+    background-color 240ms var(--ease-instrument),
+    border-color 240ms var(--ease-instrument),
+    opacity 240ms var(--ease-instrument),
+    transform 240ms var(--ease-instrument),
+    box-shadow 240ms var(--ease-instrument);
+}
+
+::selection {
+  background: rgba(133, 173, 255, 0.22);
+  color: white;
+}
+
+.telemetry-line {
+  position: relative;
+}
+
+.telemetry-line::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, rgba(133, 173, 255, 0.16), rgba(133, 173, 255, 0.92), rgba(133, 173, 255, 0.18));
+}
+
+.panel-surface {
+  background:
+    linear-gradient(180deg, rgba(38, 38, 38, 0.92), rgba(26, 26, 26, 0.96));
+  box-shadow:
+    0 0 0 1px rgba(72, 72, 71, 0.08),
+    0 20px 70px rgba(0, 0, 0, 0.28),
+    0 0 80px rgba(133, 173, 255, 0.06);
+}
+
+.panel-surface-soft {
+  background:
+    linear-gradient(180deg, rgba(32, 32, 31, 0.78), rgba(19, 19, 19, 0.94));
+  box-shadow:
+    0 0 0 1px rgba(72, 72, 71, 0.06),
+    0 24px 60px rgba(0, 0, 0, 0.22);
+}
+
+.metric-glow {
+  text-shadow:
+    0 0 26px rgba(133, 173, 255, 0.22),
+    0 0 50px rgba(133, 173, 255, 0.12);
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
